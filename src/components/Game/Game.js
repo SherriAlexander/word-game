@@ -15,11 +15,7 @@ function Game() {
   const [guesses, setGuesses] = React.useState([]);
 
   const addGuess = (newGuess) => {
-    const newGuessObj = {
-      word: newGuess,
-      id: crypto.getRandomUUID
-    };
-    const nextGuesses = [...guesses, newGuessObj];
+    const nextGuesses = [...guesses, newGuess];
     setGuesses(nextGuesses);
   };
 
