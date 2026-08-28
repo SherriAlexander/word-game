@@ -3,6 +3,13 @@ import React from 'react';
 import { range } from '../../utils';
 import { checkGuess } from '../../game-helpers';
 
+function Cell({letter, status}) {
+  const cssClass = status ? `cell ${status}` : "cell";
+  return (
+    <span className={cssClass}>{letter}</span>
+  )
+}
+
 function Guess({guessedWord, answer}) {
   
   const hasGuess = guessedWord.length > 0;
@@ -11,13 +18,12 @@ function Guess({guessedWord, answer}) {
   return (
     <p className="guess">
       {range(5).map((num) => {
-        
-        const letter = hasGuess ? checkedGuess[num].letter : "";
-
-        const cssClass = hasGuess ? `cell ${checkedGuess[num].status}` : "cell";
-        
         return (
-          <span key={num} className={cssClass}>{letter}</span>
+          <Cell 
+            key={num}
+            letter={hasGuess ? checkedGuess[num].letter : undefined}
+            status={hasGuess ? checkedGuess[num].status : undefined}
+          />
         )
       })}
     </p>
