@@ -21,7 +21,7 @@ function Game() {
 
   return (
     <div className="game-wrapper">
-      <GuessResults guesses={guesses} />
+      <GuessResults guesses={guesses} answer={answer} />
       <GuessInput addGuess={addGuess} />
     </div>
   );

@@ -17,8 +17,11 @@ function GuessInput({addGuess}) {
         type="text" 
         value={guessedWord} 
         onChange={(event) => setGuessedWord(event.target.value.toUpperCase())}
-        maxLength="5"
-        minLength="5"
+        maxLength={5}
+        minLength={5}
+        pattern="[a-zA-Z]{5}"
+        title="5 letter word"
+        required
       />
     </form>
   );

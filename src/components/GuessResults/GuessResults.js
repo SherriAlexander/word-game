@@ -4,15 +4,14 @@ import Guess from '../Guess';
 import { range } from '../../utils';
 import { NUM_OF_GUESSES_ALLOWED } from '../../constants';
 
-function GuessResults({guesses}) {
+function GuessResults({guesses, answer}) {
   console.log("guesses", guesses);
-  console.log("guesses.length", guesses.length);
   return (
     <div className="guess-results">
       { range(NUM_OF_GUESSES_ALLOWED).map((num) => {
         const guessedWord = guesses[num] ?? "";
         return (
-          <Guess key={num} guessedWord={guessedWord} />
+          <Guess key={num} guessedWord={guessedWord} answer={answer} />
         )
       })}
     </div>
