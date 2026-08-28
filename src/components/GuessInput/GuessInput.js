@@ -1,12 +1,12 @@
 import React from 'react';
 
-function GuessInput() {
+function GuessInput({addGuess}) {
   const [guessedWord, setGuessedWord] = React.useState("");
 
   return (
     <form className="guess-input-wrapper" onSubmit={(event) => {
       event.preventDefault();
-      console.log(guessedWord);
+      addGuess(guessedWord);
       setGuessedWord("");
     }}>
       <label htmlFor="guess-input">Guess!</label>
