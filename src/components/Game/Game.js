@@ -44,7 +44,7 @@ function Game() {
     <div className="game-wrapper">
       <GuessResults guesses={guesses} answer={answer} />
       {!gameOver && <GuessInput addGuess={addGuess} />}
-      {gameOver && <Banner gameEndResult={gameEndResult} />}
+      {gameOver && <Banner gameEndResult={gameEndResult} numOfGuesses={guesses.length} answer={answer} />}
     </div>
   );
 }

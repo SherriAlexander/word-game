@@ -1,12 +1,23 @@
 import React from 'react';
 
-function Banner({gameEndResult}) {
+function Banner({gameEndResult, numOfGuesses, answer}) {
   
-  const cssClass = gameEndResult === "win" ? "happy banner" : "sad banner";
+  const isWin = gameEndResult === "win";
   
+  const cssClass = isWin ? "happy banner" : "sad banner";
+
   return (
     <div className={cssClass}>
-      <p>Banner!</p>
+      {isWin && (
+        <p>
+          <strong>Congratulations!</strong> Got it in <strong>{numOfGuesses} guesses</strong>.
+        </p>
+      )}
+      {!isWin && (
+        <p>
+          Sorry, the correct answer is <strong>{answer}</strong>.
+        </p>
+      )}
     </div>
   );
 }
