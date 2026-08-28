@@ -1,7 +1,9 @@
 import React from 'react';
 
+import GuessInput from '../GuessInput';
 import { sample } from '../../utils';
 import { WORDS } from '../../data';
+
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -9,7 +11,9 @@ const answer = sample(WORDS);
 console.info({ answer });
 
 function Game() {
-  return <>Put a game here!</>;
+  return (
+    <GuessInput />
+  );
 }
 
 export default Game;
