@@ -20,5 +20,10 @@
     "build": "parcel build public/index.html",
     "new-component": "new-component"
   },
-  "browserslist": "> 0.5%, last 2 versions, not dead"
+  "browserslist": "> 0.5%, last 2 versions, not dead",
+  "allowScripts": {
+    "lmdb@2.8.5": true,
+    "msgpackr-extract@3.0.2": true,
+    "@swc/core@1.4.13": true
+  }
 }
