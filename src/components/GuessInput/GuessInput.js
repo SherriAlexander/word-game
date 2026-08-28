@@ -3,12 +3,14 @@ import React from 'react';
 function GuessInput({addGuess}) {
   const [guessedWord, setGuessedWord] = React.useState("");
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    addGuess(guessedWord);
+    setGuessedWord("");
+  };
+
   return (
-    <form className="guess-input-wrapper" onSubmit={(event) => {
-      event.preventDefault();
-      addGuess(guessedWord);
-      setGuessedWord("");
-    }}>
+    <form className="guess-input-wrapper" onSubmit={handleSubmit}>
       <label htmlFor="guess-input">Guess!</label>
       <input 
         id="guess-input" 
