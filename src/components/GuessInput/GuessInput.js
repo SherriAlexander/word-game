@@ -1,11 +1,11 @@
 import React from 'react';
 
-function GuessInput({addGuess}) {
+function GuessInput({handleGuess, gameStatus}) {
   const [guessedWord, setGuessedWord] = React.useState("");
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    addGuess(guessedWord);
+    handleGuess(guessedWord);
     setGuessedWord("");
   };
 
@@ -22,6 +22,7 @@ function GuessInput({addGuess}) {
         pattern="[a-zA-Z]{5}"
         title="5 letter word"
         required
+        disabled={gameStatus !== "running"}
       />
     </form>
   );
