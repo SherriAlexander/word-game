@@ -20,32 +20,28 @@ function Keyboard({incorrectLetters, misplacedLetters, correctLetters}) {
     const cssClasses = status ? `${status} game-keyboard__key` : "game-keyboard__key";
     
     return (
-      <div key={letter} className={cssClasses}>
+      <div className={cssClasses}>
         {letter}
       </div>
     );
   };
 
+  const KeyRow = ({ from, to }) => (
+    <div className="game-keyboard__row">
+      {range(from, to).map((num) => {
+        const letter = keyboardAlphabet[num];
+        return (
+          <KeyCap key={letter} letter={letter} />
+        )
+      })}
+    </div>
+  );
+
   return (
     <div className="game-keyboard">
-
-      <div className="game-keyboard__row">
-        {range(10).map((num) => (
-          <KeyCap letter={keyboardAlphabet[num]} />
-        ))}
-      </div>
-      
-      <div className="game-keyboard__row">
-        {range(10,19).map((num) => (
-          <KeyCap letter={keyboardAlphabet[num]} />
-        ))}
-      </div>
-      
-      <div className="game-keyboard__row">
-        {range(19,26).map((num) => (
-          <KeyCap letter={keyboardAlphabet[num]} />
-        ))}
-      </div>
+      <KeyRow from={0} to={10} />
+      <KeyRow from={10} to={19} />
+      <KeyRow from={19} to={26} />
     </div>
   );
 }
