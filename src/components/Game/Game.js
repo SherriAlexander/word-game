@@ -13,9 +13,7 @@ import { NUM_OF_GUESSES_ALLOWED } from '../../constants';
 function Game() {
 
   // Initialize state
-  const [answer, setAnswer] = React.useState(() => {
-    return sample(WORDS)
-  });
+  const [answer, setAnswer] = React.useState(() => {return sample(WORDS)});
   const [guesses, setGuesses] = React.useState([]);
   const [gameStatus, setGameStatus] = React.useState("running"); // running | win | lose
 
@@ -34,44 +32,50 @@ function Game() {
     setIncorrectLetters([]);
     setMisplacedLetters([]);
     setCorrectLetters([]);
-    console.log("Game reset!");
   };
-  
-  const handleGuess = (newGuess) => {
-    const nextGuesses = [...guesses, newGuess];
-    setGuesses(nextGuesses);
 
-    // check current guess letters
-    const newGuessResults = checkGuess(newGuess, answer);
-
-    const nextCorrectLetters = newGuessResults
+  const updateKeyboardLetters = (newGuessResults) => {
+    // Group letters by status
+    const thisGuessCorrectLetters = newGuessResults
       .filter(item => item.status === "correct")
       .map(item => item.letter);
     
     const thisGuessMisplacedLetters = newGuessResults
       .filter(item => item.status === "misplaced")
-      .map(item => item.letter)
-      .filter(item => !misplacedLetters.includes(item));
+      .map(item => item.letter);
     
     const thisGuessIncorrectLetters = newGuessResults
       .filter(item => item.status === "incorrect")
-      .map(item => item.letter)
-      .filter(item => !incorrectLetters.includes(item));
-    
-    
-    const nextIncorrectLetters = [...incorrectLetters, ...thisGuessIncorrectLetters]
-      .filter(item => !misplacedLetters.includes(item))
-      .filter(item => !nextCorrectLetters.includes(item));
+      .map(item => item.letter);
 
-    const nextMisplacedLetters = [...misplacedLetters, ...thisGuessMisplacedLetters]
-      .filter(item => !nextCorrectLetters.includes(item));
+    // Remove any repeat correct letters
+    const nextCorrectLetters = [...new Set(thisGuessCorrectLetters)];
     
+    // Add new incorrect letters to old, while removing any repeats
+    const nextIncorrectLetters = [...new Set([...incorrectLetters, ...thisGuessIncorrectLetters])];
 
+    // Add new misplaced letters to old
+    // Then filter out any misplaced letters that moved to correct status
+    const filteredMisplacedLetters = [...misplacedLetters, ...thisGuessMisplacedLetters]
+      .filter(item => !nextCorrectLetters.includes(item));
+    // Then remove any repeated misplaced letters
+    const nextMisplacedLetters = [...new Set(filteredMisplacedLetters)];
+    
+    // Update guessed letter state
     setIncorrectLetters(nextIncorrectLetters);
     setMisplacedLetters(nextMisplacedLetters);
     setCorrectLetters(nextCorrectLetters);
+  }
+  
+  const handleGuess = (newGuess) => {
+    const nextGuesses = [...guesses, newGuess];
+    setGuesses(nextGuesses);
 
-
+    // Update keyboard with new guess results
+    const newGuessResults = checkGuess(newGuess, answer);
+    updateKeyboardLetters(newGuessResults);
+    
+    // Did this guess win or lose the game?
     if (newGuess === answer) {
       setGameStatus("win");
     } else if (nextGuesses.length >= NUM_OF_GUESSES_ALLOWED) {
