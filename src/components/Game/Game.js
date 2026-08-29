@@ -17,6 +17,10 @@ function Game() {
   const [guesses, setGuesses] = React.useState([]);
   const [gameStatus, setGameStatus] = React.useState("running"); // running | win | lose
 
+  // After looking at the provided stretch goal solution, I can see how my solution is duplicating state.
+  // These guessed letter groups can all be derived from the guesses state object, as part of Keyboard.
+  // That is a better separation of concerns too, as only the keyboard should care about the guessed letter statuses.
+
   // Keep track of guessed letters for keyboard
   const [incorrectLetters, setIncorrectLetters] = React.useState([]);
   const [misplacedLetters, setMisplacedLetters]  = React.useState([]);
